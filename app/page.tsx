@@ -7,27 +7,30 @@ import Projects from "./components/Projects";
 import Testimonials from "./components/Testimonials";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import Stats from "./components/Stats"; // Pastikan import ini ada
+import Stats from "./components/Stats";
+import About from "./components/About"; // <--- Import ini sekarang akan berhasil
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-bg-main selection:bg-emerald-500 selection:text-white transition-colors duration-300">
+    <main className="min-h-screen bg-white">
       <Navbar />
-      
       <Hero />
-      
-      {/* TARUH STATS DISINI: Biar langsung kelihatan angka kerennya setelah Hero */}
-      <Stats /> 
-      
+      <Stats />
+      <About /> {/* <-- About Section */}
       <AppShowcase />
       
-      <div id="services"><Services /></div>
-      <Process />
-      <Projects />
+      {/* Section Bawah (Dark Theme) */}
+      <div className="bg-[#0B0F17]">
+        <Services />
+        <Process />
+        <Projects />
+        <Testimonials />
+      </div>
+
+      <div className="bg-white">
+        <Contact />
+      </div>
       
-      <Testimonials />
-      
-      <Contact />
       <Footer />
     </main>
   );
